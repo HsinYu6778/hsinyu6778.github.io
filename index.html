@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>個人介紹 | Profile</title>
+  <!-- 引入 Google Fonts：標楷體風格（LXGW WenKai TC）與英文襯線體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=LXGW+WenKai+TC:wght@300;400;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      /* Aesop 沉穩大地色系 + 無印良品自然紙感 */
+      --bg-color: #F6F4EF;         /* 溫潤亞麻米白 */
+      --surface-color: #EFECE6;    /* 淺陶土色區塊 */
+      --text-primary: #2C2A29;     /* 深焙炭灰（取代純黑） */
+      --text-secondary: #68635E;   /* 暖灰褐 */
+      --accent-color: #8C6239;     /* Aesop 琥珀玻璃棕 */
+      --border-color: #DCD7CD;     /* 細緻紙纖維分隔線 */
+      --kai-font: 'DFKai-SB', 'BiauKai', '標楷體', 'LXGW WenKai TC', serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      font-family: var(--kai-font);
+      font-weight: 400;
+      line-height: 1.9;
+      letter-spacing: 0.05em;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 主容器：無印良品的克制寬度與大量留白 */
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 80px 28px 100px;
+    }
+
+    /* 頂部導覽 */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 80px;
+    }
+
+    .brand-mark {
+      font-family: 'Cormorant Garamond', var(--kai-font);
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    nav a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-family: var(--kai-font);
+      font-size: 0.92rem;
+      margin-left: 28px;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: var(--accent-color);
+    }
+
+    /* Hero 區塊 */
+    .hero {
+      margin-bottom: 96px;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.15em;
+      color: var(--accent-color);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    h1 {
+      font-family: var(--kai-font);
+      font-size: 2.25rem;
+      font-weight: 700;
+      line-height: 1.45;
+      margin-bottom: 24px;
+      letter-spacing: 0.08em;
+    }
+
+    .hero-desc {
+      font-family: var(--kai-font);
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 580px;
+    }
+
+    /* 通用區塊排版 */
+    section {
+      margin-bottom: 84px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      margin-bottom: 32px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.95rem;
+      color: var(--accent-color);
+      margin-right: 14px;
+    }
+
+    h2 {
+      font-family: var(--kai-font);
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    /* 關於我：雙欄網格 */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 40px;
+    }
+
+    .profile-meta {
+      background-color: var(--surface-color);
+      padding: 28px;
+      font-family: var(--kai-font);
+      font-size: 0.95rem;
+    }
+
+    .meta-item {
+      margin-bottom: 16px;
+    }
+
+    .meta-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .meta-label {
+      display: block;
+      font-family: 'Cormorant Garamond', sans-serif;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.1em;
+      margin-bottom: 4px;
+    }
+
+    /* 經歷與關注領域列表（無印風極簡清單） */
+    .list-row {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border-color);
+      align-items: baseline;
+    }
+
+    .list-row:first-child {
+      padding-top: 0;
+    }
+
+    .list-date {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+    }
+
+    .list-title {
+      font-family: var(--kai-font);
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .list-detail {
+      font-family: var(--kai-font);
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+
+    /* 聯絡方式 */
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-top: 16px;
+    }
+
+    .contact-link {
+      display: inline-block;
+      padding: 10px 24px;
+      border: 1px solid var(--text-primary);
+      color: var(--text-primary);
+      text-decoration: none;
+      font-family: var(--kai-font);
+      font-size: 0.92rem;
+      letter-spacing: 0.08em;
+      transition: all 0.3s ease;
+    }
+
+    .contact-link:hover {
+      background-color: var(--text-primary);
+      color: var(--bg-color);
+    }
+
+    /* 頁尾 */
+    footer {
+      margin-top: 100px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* 手機版響應式調整 */
+    @media (max-width: 640px) {
+      .container {
+        padding: 48px 20px 64px;
+      }
+      header {
+        margin-bottom: 56px;
+      }
+      h1 {
+        font-size: 1.8rem;
+      }
+      .about-grid, .list-row {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .list-date {
+        margin-bottom: -8px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- 頂部導覽 -->
+    <header>
+      <a href="#" class="brand-mark">HsinYu</a>
+      <nav>
+        <a href="#about">關於</a>
+        <a href="#focus">領域</a>
+        <a href="#contact">聯繫</a>
+      </nav>
+    </header>
+
+    <!-- 主視覺區 -->
+    <section class="hero">
+      <span class="hero-eyebrow">Portfolio &amp; Notes</span>
+      <h1>在理性的數據與感性的生活之間，<br>尋找恰如其分的秩序。</h1>
+      <p class="hero-desc">
+        你好，我是 HsinYu。喜歡觀察商業脈動與資訊設計，習慣以簡約、克制的方式整理思緒與記錄日常。
+      </p>
+    </section>
+
+    <!-- 01 關於我 -->
+    <section id="about">
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <h2>關於我 / About</h2>
+      </div>
+      <div class="about-grid">
+        <div class="profile-meta">
+          <div class="meta-item">
+            <span class="meta-label">LOCATION</span>
+            Taichung, Taiwan
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">INTERESTS</span>
+            商業分析、資訊架構、極簡設計
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">PHILOSOPHY</span>
+            Less, but better.
+          </div>
+        </div>
+        <div>
+          <p style="margin-bottom: 16px;">
+            我相信好的設計與分析一樣，都不需要過度裝飾，而是把重點留在真正有價值的地方。
+          </p>
+          <p>
+            平時專注於商管知識、數據預測與數位工具的應用，閒暇時喜歡閱讀、散步，以及探索生活中的質感器物與空間。這個頁面用來存放我的學習軌跡與個人作品。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 關注與經歷 -->
+    <section id="focus">
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <h2>關注領域 / Focus</h2>
+      </div>
+      <div>
+        <div class="list-row">
+          <div class="list-date">01 / Analysis</div>
+          <div>
+            <div class="list-title">商情預測與財務分析</div>
+            <div class="list-detail">透過財務指標與趨勢模型解讀產業脈絡，將複雜數據轉化為清晰的決策依據。</div>
+          </div>
+        </div>
+        <div class="list-row">
+          <div class="list-date">02 / Innovation</div>
+          <div>
+            <div class="list-title">知識管理與資訊服務</div>
+            <div class="list-detail">建立系統化的筆記與工作流，探索科技與創新服務如何優化日常體驗。</div>
+          </div>
+        </div>
+        <div class="list-row">
+          <div class="list-date">03 / Web</div>
+          <div>
+            <div class="list-title">網頁設計與數位記錄</div>
+            <div class="list-detail">運用 HTML 與 CSS 打造純粹、無干擾的線上閱讀空間。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 聯絡方式 -->
+    <section id="contact">
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <h2>聯繫 / Contact</h2>
+      </div>
+      <p class="hero-desc">
+        歡迎交流想法、專案合作，或單純打聲招呼。
+      </p>
+      <div class="contact-links">
+        <a href="https://github.com/HsinYu6778" target="_blank" class="contact-link">GitHub</a>
+        <a href="mailto:your.email@example.com" class="contact-link">Email</a>
+      </div>
