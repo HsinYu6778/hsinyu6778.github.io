@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>個人介紹 | Profile</title>
-  <!-- 引入 Google Fonts：標楷體風格（LXGW WenKai TC）與英文襯線體 -->
+  <!-- 引入 Google Fonts：標楷體風格、書法隸書備援與英文襯線體 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=LXGW+WenKai+TC:wght@300;400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=LXGW+WenKai+TC:wght@300;400;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
   
   <style>
     :root {
@@ -19,6 +19,7 @@
       --accent-color: #8C6239;     /* Aesop 琥珀玻璃棕 */
       --border-color: #DCD7CD;     /* 細緻紙纖維分隔線 */
       --kai-font: 'DFKai-SB', 'BiauKai', '標楷體', 'LXGW WenKai TC', serif;
+      --lishu-font: 'LiSu', 'DFKaiShu-SB-Estd-BF', '隸書', 'Ma Shan Zheng', 'LXGW WenKai TC', serif;
     }
 
     * {
@@ -135,18 +136,65 @@
       letter-spacing: 0.08em;
     }
 
+    /* 關注領域專屬：隸書繁體設定 */
+    #focus h2,
+    #focus .list-title,
+    #focus .list-detail {
+      font-family: var(--lishu-font);
+      letter-spacing: 0.06em;
+    }
+
+    #focus .list-title {
+      font-size: 1.15rem;
+      font-weight: 400;
+      color: var(--text-primary);
+    }
+
+    #focus .list-detail {
+      font-size: 1.02rem;
+      line-height: 1.85;
+      color: var(--text-secondary);
+    }
+
     /* 關於我：雙欄網格 */
     .about-grid {
       display: grid;
       grid-template-columns: 1fr 1.6fr;
       gap: 40px;
+      align-items: start;
     }
 
     .profile-meta {
       background-color: var(--surface-color);
-      padding: 28px;
+      padding: 24px;
       font-family: var(--kai-font);
       font-size: 0.95rem;
+      border: 1px solid var(--border-color);
+    }
+
+    .avatar-video-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background-color: var(--bg-color);
+      margin-bottom: 20px;
+      border: 1px solid var(--border-color);
+    }
+
+    .avatar-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: contrast(97%) saturate(92%);
+    }
+
+    .avatar-caption {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      text-align: center;
+      margin-top: -12px;
+      margin-bottom: 20px;
     }
 
     .meta-item {
@@ -164,6 +212,25 @@
       color: var(--text-secondary);
       letter-spacing: 0.1em;
       margin-bottom: 4px;
+    }
+
+    /* 原分頁連結按鈕（無 target="_blank"） */
+    .inline-page-link {
+      display: inline-block;
+      margin-top: 24px;
+      padding: 10px 22px;
+      border: 1px solid var(--text-primary);
+      color: var(--text-primary);
+      text-decoration: none;
+      font-family: var(--kai-font);
+      font-size: 0.92rem;
+      letter-spacing: 0.08em;
+      transition: all 0.3s ease;
+    }
+
+    .inline-page-link:hover {
+      background-color: var(--text-primary);
+      color: var(--bg-color);
     }
 
     /* 經歷與關注領域列表（無印風極簡清單） */
@@ -264,6 +331,7 @@
       <nav>
         <a href="#about">關於</a>
         <a href="#focus">領域</a>
+        <a href="interests.html">興趣</a>
         <a href="#contact">聯繫</a>
       </nav>
     </header>
@@ -271,9 +339,9 @@
     <!-- 主視覺區 -->
     <section class="hero">
       <span class="hero-eyebrow">Portfolio &amp; Notes</span>
-      <h1>在理性的數據與感性的生活之間，<br>尋找恰如其分的秩序。</h1>
+      <h1>在靜觀與流轉之間，<br>尋找安頓身心的節奏。</h1>
       <p class="hero-desc">
-        你好，我是 HsinYu。喜歡觀察商業脈動與資訊設計，習慣以簡約、克制的方式整理思緒與記錄日常。
+        你好，我是 HsinYu。喜歡從老莊思想與中國文化歷史中汲取智慧，以簡約、克制的方式整理思緒與書寫日常。
       </p>
     </section>
 
@@ -285,26 +353,35 @@
       </div>
       <div class="about-grid">
         <div class="profile-meta">
+          <div class="avatar-video-wrap">
+            <video class="avatar-video" autoplay loop muted playsinline>
+              <source src="video_1.mp4" type="video/mp4">
+            </video>
+          </div>
+          <p class="avatar-caption">日常形象小鹿</p>
+
           <div class="meta-item">
             <span class="meta-label">LOCATION</span>
             Taichung, Taiwan
           </div>
           <div class="meta-item">
             <span class="meta-label">INTERESTS</span>
-            商業分析、資訊架構、極簡設計
+            老莊思想、中國文化歷史、手工編織與裁縫
           </div>
           <div class="meta-item">
             <span class="meta-label">PHILOSOPHY</span>
-            Less, but better.
+            虛室生白，順應自然。
           </div>
         </div>
         <div>
           <p style="margin-bottom: 16px;">
-            我相信好的設計與分析一樣，都不需要過度裝飾，而是把重點留在真正有價值的地方。
+            我相信真正的自在與美感，往往來自於減少多餘的執著，把注意力留給本質與當下。
           </p>
           <p>
-            平時專注於商管知識、數據預測與數位工具的應用，閒暇時喜歡閱讀、散步，以及探索生活中的質感器物與空間。這個頁面用來存放我的學習軌跡與個人作品。
+            平時喜歡研讀老莊文本與梳理歷史脈絡，也樂於透過簡潔的網頁與文字記錄閱讀心得與生活觀察。這裡存放著我的學習軌跡與靜思片段。
           </p>
+          <!-- 原分頁開啟興趣分頁 -->
+          <a href="interests.html" class="inline-page-link">前往手工與興趣分頁 →</a>
         </div>
       </div>
     </section>
@@ -317,24 +394,24 @@
       </div>
       <div>
         <div class="list-row">
-          <div class="list-date">01 / Analysis</div>
+          <div class="list-date">01 / Daoism</div>
           <div>
-            <div class="list-title">商情預測與財務分析</div>
-            <div class="list-detail">透過財務指標與趨勢模型解讀產業脈絡，將複雜數據轉化為清晰的決策依據。</div>
+            <div class="list-title">中文老莊思想</div>
+            <div class="list-detail">探討《道德經》與《莊子》中的自然無為、逍遙遊與心性修養，思考古典智慧在當代生活中的映照。</div>
           </div>
         </div>
         <div class="list-row">
-          <div class="list-date">02 / Innovation</div>
+          <div class="list-date">02 / Knowledge</div>
           <div>
-            <div class="list-title">知識管理與資訊服務</div>
-            <div class="list-detail">建立系統化的筆記與工作流，探索科技與創新服務如何優化日常體驗。</div>
+            <div class="list-title">管理知識系統與管理</div>
+            <div class="list-detail">梳理知識結構與組織管理脈絡，將分散的資訊與經驗轉化為清晰可循的系統與方法。</div>
           </div>
         </div>
         <div class="list-row">
-          <div class="list-date">03 / Web</div>
+          <div class="list-date">03 / Design</div>
           <div>
-            <div class="list-title">網頁設計與數位記錄</div>
-            <div class="list-detail">運用 HTML 與 CSS 打造純粹、無干擾的線上閱讀空間。</div>
+            <div class="list-title">網頁設計及Photoshop和Illustrator</div>
+            <div class="list-detail">結合網頁版面建構與 Photoshop、Illustrator 影像與向量設計，呈現簡潔沉穩的視覺表達。</div>
           </div>
         </div>
       </div>
@@ -347,9 +424,20 @@
         <h2>聯繫 / Contact</h2>
       </div>
       <p class="hero-desc">
-        歡迎交流想法、專案合作，或單純打聲招呼。
+        歡迎交流讀書心得、文史話題，或單純打聲招呼。
       </p>
       <div class="contact-links">
-        <a href="https://github.com/HsinYu6778" target="_blank" class="contact-link">GitHub</a>
+        <a href="https://github.com/HsinYu6778" class="contact-link">GitHub</a>
         <a href="mailto:your.email@example.com" class="contact-link">Email</a>
       </div>
+    </section>
+
+    <!-- 頁尾 -->
+    <footer>
+      <span>© 2026 HsinYu. All rights reserved.</span>
+      <span>Designed with simplicity.</span>
+    </footer>
+  </div>
+
+</body>
+</html>
