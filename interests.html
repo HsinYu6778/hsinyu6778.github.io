@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>手工與興趣 | Interests</title>
-  <!-- 優先對應源泉圓體，並提供圓體與英文襯線體備援 -->
+  <!-- 優先對應標楷體，並提供標楷體與英文襯線體備援 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -18,8 +18,8 @@
       --text-secondary: #68635E;   /* 暖灰褐 */
       --accent-color: #8C6239;     /* Aesop 琥珀玻璃棕 */
       --border-color: #DCD7CD;     /* 細緻紙纖維分隔線 */
-      /* 源泉圓體字族設定（36pt = 48px） */
-      --round-font: 'GenSenRounded TW', 'GenSenRounded2 TW', 'jf open huninn', '粉圓體', 'Noto Sans TC', sans-serif;
+      /* 標楷體字族設定 */
+      --round-font: 'GenSenRounded TW', 'GenSenRounded2 TW', 'jf open huninn', '標楷體', 'Noto Sans TC', sans-serif;
     }
 
     * {
@@ -32,9 +32,9 @@
       background-color: var(--bg-color);
       color: var(--text-primary);
       font-family: var(--round-font);
-      font-size: 36pt;
+      font-size: 1.05rem;
       font-weight: 400;
-      line-height: 1.55;
+      line-height: 1.85;
       letter-spacing: 0.04em;
       -webkit-font-smoothing: antialiased;
     }
@@ -60,9 +60,9 @@
 
     .brand-mark {
       font-family: 'Cormorant Garamond', var(--round-font);
-      font-size: 36pt;
+      font-size: 1.35rem;
       font-weight: 600;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       color: var(--text-primary);
       text-decoration: none;
     }
@@ -71,7 +71,7 @@
       color: var(--text-secondary);
       text-decoration: none;
       font-family: var(--round-font);
-      font-size: 36pt;
+      font-size: 0.95rem;
       margin-left: 24px;
       transition: color 0.3s ease;
     }
@@ -82,12 +82,14 @@
 
     /* 頁面主標區 */
     .hero {
-      margin-bottom: 84px;
+      margin-bottom: 76px;
     }
 
     .hero-eyebrow {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 36pt;
+      font-size: 0.95rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
       color: var(--accent-color);
       display: block;
       margin-bottom: 12px;
@@ -95,21 +97,22 @@
 
     h1 {
       font-family: var(--round-font);
-      font-size: 44pt;
+      font-size: 2rem;
       font-weight: 700;
-      line-height: 1.38;
-      margin-bottom: 24px;
+      line-height: 1.42;
+      margin-bottom: 20px;
     }
 
     .hero-desc {
       font-family: var(--round-font);
-      font-size: 36pt;
+      font-size: 1.05rem;
       color: var(--text-secondary);
+      max-width: 580px;
     }
 
     /* 章節標題列（對齊 index.html 結構） */
     section {
-      margin-bottom: 80px;
+      margin-bottom: 72px;
     }
 
     .section-header {
@@ -123,55 +126,57 @@
 
     .section-num {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 36pt;
+      font-size: 0.95rem;
       color: var(--accent-color);
     }
 
     h2 {
       font-family: var(--round-font);
-      font-size: 38pt;
+      font-size: 1.25rem;
       font-weight: 700;
-      line-height: 1.35;
+      line-height: 1.4;
     }
 
     /* 手工項目區塊 */
     .craft-card {
       background-color: var(--surface-color);
       border: 1px solid var(--border-color);
-      padding: 36px 28px;
-      margin-bottom: 40px;
+      padding: 28px 24px;
+      margin-bottom: 28px;
     }
 
     .craft-label {
       display: inline-block;
-      font-size: 36pt;
+      font-size: 0.85rem;
       font-weight: 700;
+      letter-spacing: 0.08em;
       color: var(--accent-color);
-      margin-bottom: 12px;
+      margin-bottom: 8px;
     }
 
     .craft-card h3 {
       font-family: var(--round-font);
-      font-size: 38pt;
+      font-size: 1.15rem;
       font-weight: 700;
-      margin-bottom: 16px;
-      line-height: 1.38;
+      margin-bottom: 10px;
+      line-height: 1.45;
     }
 
     .craft-card p {
-      font-size: 36pt;
+      font-size: 1rem;
       color: var(--text-secondary);
     }
 
     /* 按鈕與頁尾 */
     .back-link {
       display: inline-block;
-      padding: 12px 24px;
+      padding: 10px 22px;
       border: 1px solid var(--text-primary);
       color: var(--text-primary);
       text-decoration: none;
       font-family: var(--round-font);
-      font-size: 36pt;
+      font-size: 0.92rem;
+      letter-spacing: 0.06em;
       transition: all 0.3s ease;
     }
 
@@ -188,7 +193,7 @@
       flex-wrap: wrap;
       justify-content: space-between;
       gap: 16px;
-      font-size: 36pt;
+      font-size: 0.85rem;
       color: var(--text-secondary);
     }
 
@@ -199,4 +204,76 @@
       nav a {
         margin-left: 0;
       }
-      .
+      h1 {
+        font-size: 1.65rem;
+      }
+      .craft-card {
+        padding: 24px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- 頂部導覽（原分頁返回） -->
+    <header>
+      <a href="index.html" class="brand-mark">HsinYu</a>
+      <nav>
+        <a href="index.html#about">關於我</a>
+        <a href="index.html#focus">關注領域</a>
+      </nav>
+    </header>
+
+    <!-- 標題與引言 -->
+    <section class="hero">
+      <span class="hero-eyebrow">Interests</span>
+      <h1>手工與興趣</h1>
+      <p class="hero-desc">
+        目前喜歡的手工時光：毛線編織、裁縫與慢工整理。
+      </p>
+    </section>
+
+    <!-- 手工興趣列表 -->
+    <section id="crafts">
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <h2>手工創作</h2>
+      </div>
+
+      <article class="craft-card">
+        <span class="craft-label">01・毛線編織</span>
+        <h3>一針一線的溫潤節奏</h3>
+        <p>
+          喜歡挑選柔軟的毛線與沉穩色系，在編織圍巾、杯套與小件織物的過程中，讓思緒隨著規律的針法慢慢沉靜下來。
+        </p>
+      </article>
+
+      <article class="craft-card">
+        <span class="craft-label">02・裁縫手作</span>
+        <h3>布料與線跡的實用美感</h3>
+        <p>
+          從量布、剪裁到縫製收納袋與生活布作，喜歡把樸實的布料變成貼近日常的小物，在動手縫製中感受手作溫度。
+        </p>
+      </article>
+
+      <article class="craft-card">
+        <span class="craft-label">03・慢工生活</span>
+        <h3>留白與器物的安放</h3>
+        <p>
+          完成的手工小物與日常器物，習慣整齊收放在簡約的角落，保留足夠的留白，讓生活維持自在而克制的步調。
+        </p>
+      </article>
+
+      <a href="index.html#about" class="back-link">← About me</a>
+    </section>
+
+    <!-- 頁尾 -->
+    <footer>
+      <span>© 2026 HsinYu</span>
+      <span><a href="index.html" style="color: inherit; text-decoration: none;">返回首頁</a></span>
+    </footer>
+  </div>
+
+</body>
+</html>
