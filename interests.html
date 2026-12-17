@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>手工與興趣 | Interests</title>
+  <!-- 優先對應源泉圓體（GenSenRounded），並提供圓體備援字型 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-color: #F6F4EF;         /* 溫潤亞麻米白（無印＋Aesop 基底） */
+      --surface-color: #EFECE6;    /* 淺陶土色區塊 */
+      --text-primary: #2C2A29;     /* 深焙炭灰 */
+      --text-secondary: #5C5650;   /* 沉穩暖灰褐 */
+      --accent-color: #8C6239;     /* Aesop 琥珀棕 */
+      --border-color: #DCD7CD;     /* 細緻紙感分隔線 */
+      /* 源泉圓體字族設定（36pt = 48px） */
+      --round-font: 'GenSenRounded TW', 'GenSenRounded2 TW', 'jf open huninn', '粉圓體', 'Noto Sans TC', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      font-family: var(--round-font);
+      font-size: 36pt;
+      font-weight: 400;
+      line-height: 1.55;
+      letter-spacing: 0.04em;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 64px 36px 110px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding-bottom: 28px;
+      border-bottom: 2px solid var(--border-color);
+      margin-bottom: 72px;
+    }
+
+    .back-link {
+      display: inline-block;
+      color: var(--text-primary);
+      text-decoration: none;
+      font-family: var(--round-font);
+      font-size: 36pt;
+      padding: 8px 20px;
+      border: 2px solid var(--text-primary);
+      transition: all 0.25s ease;
+    }
+
+    .back-link:hover {
+      background-color: var(--text-primary);
+      color: var(--bg-color);
+    }
+
+    .page-tag {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36pt;
+      color: var(--accent-color);
+    }
+
+    h1 {
+      font-family: var(--round-font);
+      font-size: 44pt;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 28px;
+    }
+
+    .intro-text {
+      font-size: 36pt;
+      color: var(--text-secondary);
+      margin-bottom: 72px;
+    }
+
+    .craft-card {
+      background-color: var(--surface-color);
+      border: 2px solid var(--border-color);
+      padding: 44px 40px;
+      margin-bottom: 48px;
+    }
+
+    .craft-label {
+      display: inline-block;
+      font-size: 36pt;
+      font-weight: 700;
+      color: var(--accent-color);
+      margin-bottom: 14px;
+    }
+
+    h2 {
+      font-family: var(--round-font);
+      font-size: 38pt;
+      font-weight: 700;
+      margin-bottom: 18px;
+      line-height: 1.4;
+    }
+
+    .craft-card p {
+      font-size: 36pt;
+      color: var(--text-primary);
+    }
+
+    .bottom-nav {
+      margin-top: 72px;
+      padding-top: 36px;
+      border-top: 2px solid var(--border-color);
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 40px 20px 80px;
+      }
+      .craft-card {
+        padding: 28px 22px;
+      }
+      h1 {
+        font-size: 38pt;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <!-- 原分頁返回關於我 -->
+      <a href="index.html#about" class="back-link">← 回到關於我</a>
+      <span class="page-tag">Interests</span>
+    </header>
+
+    <main>
+      <h1>手工與日常興趣</h1>
+      <p class="intro-text">
+        目前最喜歡的手工時光：毛線編織、裁縫與慢工整理。
+      </p>
+
+      <article class="craft-card">
+        <span class="craft-label">01・毛線編織</span>
+        <h2>一針一線的溫潤節奏</h2>
+        <p>
+          喜歡挑選柔軟的毛線與沉穩色系，在編織圍巾、杯套與小件織物的過程中，讓思緒隨著規律的針法慢慢沉靜下來。
+        </p>
+      </article>
+
+      <article class="craft-card">
+        <span class="craft-label">02・裁縫手作</span>
+        <h2>布料與線跡的實用美感</h2>
+        <p>
+          從量布、剪裁到縫製收納袋與生活布作，喜歡把樸實的布料變成貼近日常的小物，在動手縫製中感受手作溫度。
+        </p>
+      </article>
+
+      <article class="craft-card">
+        <span class="craft-label">03・慢工生活</span>
+        <h2>留白與器物的安放</h2>
+        <p>
+          完成的手工小物與日常器物，習慣整齊收放在簡約的角落，保留足夠的留白，讓生活維持自在而克制的步調。
+        </p>
+      </article>
+
+      <div class="bottom-nav">
+        <a href="index.html" class="back-link">返回首頁</a>
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>
